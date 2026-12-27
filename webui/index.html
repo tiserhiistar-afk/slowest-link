@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Slowest Link</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css?v=@VERSION@">
+<script src="./words.js?v=@VERSION@" defer></script>
+<script src="./judge.js?v=@VERSION@" defer></script>
+<script src="./scene.js?v=@VERSION@" defer></script>
+<script src="./app.js?v=@VERSION@" defer></script>
+</head>
+<body>
+<header class="top">
+  <strong>Slowest Link</strong>
+  <nav>
+    <button id="exampleButton"></button>
+    <select id="lang"></select>
+  </nav>
+</header>
+<p id="example" class="banner" data-w="exampleBanner" hidden></p>
+
+<main id="main">
+  <section class="answer">
+    <div aria-live="polite">
+      <h1 id="headline">&nbsp;</h1>
+      <p id="sub"></p>
+    </div>
+    <form id="go">
+      <label><span data-w="where"></span><input id="place" maxlength="60" list="places" autocomplete="off"></label>
+      <datalist id="places"></datalist>
+      <button class="strong" id="start"></button>
+      <label class="check"><input type="checkbox" id="withDisk" checked><span data-w="withDisk"></span></label>
+    </form>
+  </section>
+
+  <div id="scene" role="img"></div>
+
+  <section class="two" id="details" hidden>
+    <div>
+      <h2 data-w="helpTitle"></h2>
+      <div id="help"></div>
+    </div>
+    <div>
+      <h2 id="numbersTitle"></h2>
+      <table id="numbers"></table>
+    </div>
+  </section>
+
+  <section id="placesPart" hidden>
+    <h2 data-w="placesTitle"></h2>
+    <p class="lead" data-w="placesLead"></p>
+    <ul id="bars"></ul>
+  </section>
+
+  <section>
+    <h2 data-w="portsTitle"></h2>
+    <ul id="ports"></ul>
+  </section>
+
+  <p class="about" id="about"></p>
+</main>
+
+<main id="blocked" class="blocked" hidden>
+  <h1 id="blockedTitle"></h1>
+  <p id="blockedText"></p>
+  <button id="blockedButton"></button>
+</main>
+
+<dialog id="edit">
+  <form id="editForm" method="dialog">
+    <h2 data-w="editTitle"></h2>
+    <p id="editWhat"></p>
+    <label><span data-w="editName"></span><input id="editName" maxlength="60" autocomplete="off"></label>
+    <p id="editError" class="error" hidden></p>
+    <p class="bar"><button value="remove" formnovalidate class="bad" data-w="remove"></button><span></span><button value="cancel" formnovalidate data-w="cancel"></button><button value="save" class="strong" data-w="save"></button></p>
+  </form>
+</dialog>
+</body>
+</html>

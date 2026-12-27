@@ -1,0 +1,14 @@
+#!/bin/bash
+# Runs before the package is removed. An update keeps the service enabled.
+set -e
+
+APPID="slowest-link"
+
+case "$1" in
+    remove|deconfigure)
+        systemctl stop "${APPID}.service" 2>/dev/null || true
+        systemctl disable "${APPID}.service" 2>/dev/null || true
+        ;;
+esac
+
+exit 0

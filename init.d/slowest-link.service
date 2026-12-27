@@ -1,0 +1,42 @@
+[Unit]
+Description=Slowest Link, finds the slowest part between disks and device
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+[Service]
+Type=simple
+User=slowest-link
+Group=slowest-link
+WorkingDirectory=/usr/local/slowest-link
+ExecStart=/usr/local/slowest-link/bin/slowest-link
+EnvironmentFile=-/usr/local/slowest-link/slowest-link.env
+TimeoutStartSec=30
+TimeoutStopSec=10
+
+# The service may write to its own two folders and to the socket folder, nowhere else.
+ProtectSystem=strict
+ReadWritePaths=/usr/local/slowest-link/data /usr/local/slowest-link/logs /var/api
+ProtectHome=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+SystemCallArchitectures=native
+
+LimitNOFILE=65536
+# Enough to fill a fast network during a test. In between the service does nothing.
+MemoryMax=512M
+CPUQuota=200%
+
+[Install]
+WantedBy=multi-user.target

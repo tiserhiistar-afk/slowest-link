@@ -1,0 +1,28 @@
+#!/bin/bash
+# Runs after the package is installed or updated.
+set -e
+
+APPID="slowest-link"
+APP_DIR="/usr/local/${APPID}"
+
+mkdir -p "${APP_DIR}/data" "${APP_DIR}/logs"
+chown -R "${APPID}:${APPID}" "${APP_DIR}" 2>/dev/null || true
+chmod 750 "${APP_DIR}/data" "${APP_DIR}/logs" 2>/dev/null || true
+# TOS has this folder already and shares it between apps: never change it then.
+if [ ! -d /var/api ]; then
+    mkdir -p /var/api
+    chmod 1777 /var/api
+fi
+
+if [ -f "${APP_DIR}/webui.bz2" ]; then
+    tar -xjf "${APP_DIR}/webui.bz2" -C "${APP_DIR}" --no-same-owner
+fi
+
+if [ "$1" = "configure" ]; then
+    systemctl daemon-reload 2>/dev/null || true
+    systemctl enable "${APPID}.service" 2>/dev/null || true
+    # restart also starts a stopped service, so installs and updates behave alike
+    systemctl restart "${APPID}.service" 2>/dev/null || true
+fi
+
+exit 0

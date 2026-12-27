@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs after the package is removed.
+set -e
+
+APPID="slowest-link"
+APP_DIR="/usr/local/${APPID}"
+
+case "$1" in
+    remove)
+        # Everything that was unpacked goes. data/ stays, so that a new installation can go on with it.
+        rm -f "/var/api/${APPID}.sock" 2>/dev/null || true
+        find "${APP_DIR}" -mindepth 1 -maxdepth 1 ! -name data -exec rm -rf {} + 2>/dev/null || true
+        ;;
+    purge)
+        rm -f "/var/api/${APPID}.sock" 2>/dev/null || true
+        rm -rf "${APP_DIR}" 2>/dev/null || true
+        ;;
+esac
+
+systemctl daemon-reload 2>/dev/null || true
+exit 0

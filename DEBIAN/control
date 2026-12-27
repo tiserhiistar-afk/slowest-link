@@ -1,0 +1,11 @@
+Package: slowest-link
+Version: @VERSION@
+Architecture: @ARCH@
+Section: Utilities
+Priority: optional
+Homepage: @REPO@
+Maintainer: @MAINTAINER@
+Description: Finds the part that makes copying to and from the NAS slow
+ Measures the disks, the network port, the processor and the way to the
+ device in front of you, and shows which of them is the slowest and what
+ helps. One test takes about 25 seconds.

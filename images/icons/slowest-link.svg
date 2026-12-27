@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <clipPath id="a"><rect x="24" y="24" width="464" height="464" rx="96"/></clipPath>
+  <rect x="24" y="24" width="464" height="464" rx="96" fill="#dcefc4"/>
+  <path d="M24 356C150 330 360 372 488 344V392A96 96 0 0 1 392 488H120A96 96 0 0 1 24 392Z" fill="#a9d57e"/>
+  <g fill="none" stroke-linecap="round" clip-path="url(#a)"><path d="M24 402H198" stroke="#1c7440" stroke-width="82"/><path d="M24 402H198" stroke="#37a3ee" stroke-width="58"/>
+  <path d="M198 402C230 402 240 424 270 424H372C400 424 410 402 440 402H488" stroke="#1c7440" stroke-width="40"/><path d="M198 402C230 402 240 424 270 424H372C400 424 410 402 440 402H488" stroke="#37a3ee" stroke-width="18"/>
+  <path d="M60 402H100M150 402H176" stroke="#eaf6ff" stroke-width="12"/></g>
+  <path d="M190 100H314L322 270C380 296 436 306 438 366V388H184Z" fill="#ffce2e" stroke="#3d3524" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M182 82H322V138H182Z" fill="#e9ad00" stroke="#3d3524" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M176 384H446V416H176Z" fill="#3d3524"/><path d="M224 170V312" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+</svg>
